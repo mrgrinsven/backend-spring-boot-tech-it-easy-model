@@ -1,5 +1,6 @@
-package nl.novi.techiteasy.model.exceptions;
+package nl.novi.techiteasy.model.controllers;
 
+import nl.novi.techiteasy.model.exceptions.RecordNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -14,6 +15,6 @@ public class ExceptionController {
 
     @ExceptionHandler(value = IndexOutOfBoundsException.class)
     public ResponseEntity<Object> indexOutOfBoundsException(IndexOutOfBoundsException indexOutOfBoundsException) {
-        return new ResponseEntity<>(indexOutOfBoundsException.getMessage(), HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>("Dit id staat niet in de database", HttpStatus.BAD_REQUEST);
     }
 }
